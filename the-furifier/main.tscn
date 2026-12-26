@@ -1,0 +1,36 @@
+[gd_scene load_steps=4 format=3 uid="uid://00nnrxxa2wwq"]
+
+[ext_resource type="Script" uid="uid://c58rytny7i51n" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://cjrs8o052djxl" path="res://assets/tailonbg.svg" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://cguq4eqd5yd0o" path="res://assets/white.png" id="2_0xm2m"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_h2yge")
+
+[node name="BG" type="Sprite2D" parent="."]
+position = Vector2(600, 350)
+texture = ExtResource("1_ig7tw")
+region_enabled = true
+region_rect = Rect2(100, 40, 1200, 700)
+
+[node name="PhotoAreaOutline" type="Sprite2D" parent="."]
+modulate = Color(0.85098, 0.721569, 0.584314, 1)
+position = Vector2(306, 306)
+scale = Vector2(14, 14)
+texture = ExtResource("2_0xm2m")
+
+[node name="PhotoArea" type="Sprite2D" parent="."]
+position = Vector2(306, 306)
+scale = Vector2(13.5, 13.5)
+texture = ExtResource("2_0xm2m")
+
+[node name="Photo" type="Sprite2D" parent="."]
+
+[node name="Download" type="Button" parent="."]
+offset_left = 821.0
+offset_top = 235.0
+offset_right = 959.0
+offset_bottom = 298.0
+text = "download"
+
+[connection signal="pressed" from="Download" to="." method="_on_download_pressed"]
