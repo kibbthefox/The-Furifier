@@ -1,8 +1,19 @@
-[gd_scene load_steps=4 format=3 uid="uid://00nnrxxa2wwq"]
+[gd_scene load_steps=7 format=3 uid="uid://00nnrxxa2wwq"]
 
 [ext_resource type="Script" uid="uid://c58rytny7i51n" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="Texture2D" uid="uid://cjrs8o052djxl" path="res://assets/tailonbg.svg" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://cguq4eqd5yd0o" path="res://assets/white.png" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://bm1wym7it2u5e" path="res://file_dialog.gd" id="4_1bvp3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.85098, 0.721569, 0.584314, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1bvp3"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_h2yge")
@@ -13,24 +24,75 @@ texture = ExtResource("1_ig7tw")
 region_enabled = true
 region_rect = Rect2(100, 40, 1200, 700)
 
-[node name="PhotoAreaOutline" type="Sprite2D" parent="."]
-modulate = Color(0.85098, 0.721569, 0.584314, 1)
-position = Vector2(306, 306)
-scale = Vector2(14, 14)
-texture = ExtResource("2_0xm2m")
-
 [node name="PhotoArea" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(306, 306)
 scale = Vector2(13.5, 13.5)
 texture = ExtResource("2_0xm2m")
 
-[node name="Photo" type="Sprite2D" parent="."]
+[node name="Image" type="Node2D" parent="."]
 
-[node name="Download" type="Button" parent="."]
-offset_left = 821.0
-offset_top = 235.0
-offset_right = 959.0
-offset_bottom = 298.0
+[node name="Container" type="RichTextLabel" parent="Image"]
+offset_left = 26.0
+offset_top = 26.0
+offset_right = 586.0
+offset_bottom = 586.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_1bvp3")
+scroll_active = false
+autowrap_mode = 0
+shortcut_keys_enabled = false
+vertical_alignment = 1
+
+[node name="Photo" type="Sprite2D" parent="Image/Container"]
+position = Vector2(280, 280)
+scale = Vector2(13.5, 13.5)
+texture = ExtResource("2_0xm2m")
+
+[node name="Outline" type="RichTextLabel" parent="Image"]
+offset_left = 26.0
+offset_top = 26.0
+offset_right = 586.0
+offset_bottom = 586.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_1bvp3")
+scroll_active = false
+autowrap_mode = 0
+shortcut_keys_enabled = false
+vertical_alignment = 1
+
+[node name="Download" type="Button" parent="Image"]
+offset_left = 35.0
+offset_top = 607.0
+offset_right = 120.0
+offset_bottom = 670.0
 text = "download"
 
-[connection signal="pressed" from="Download" to="." method="_on_download_pressed"]
+[node name="Upload" type="Button" parent="Image"]
+offset_left = 144.0
+offset_top = 606.0
+offset_right = 206.0
+offset_bottom = 669.0
+text = "upload"
+
+[node name="Offset" type="HSlider" parent="Image"]
+offset_left = 245.0
+offset_top = 605.0
+offset_right = 553.0
+offset_bottom = 680.0
+theme_override_styles/grabber_area = SubResource("StyleBoxEmpty_1bvp3")
+min_value = -100.0
+
+[node name="FileDialog" type="FileDialog" parent="Image"]
+title = "Open a File"
+initial_position = 1
+always_on_top = true
+ok_button_text = "Open"
+file_mode = 0
+access = 2
+root_subfolder = "/users/"
+filters = PackedStringArray("*.png", "*.jpg", "*.webp", "*.svg")
+script = ExtResource("4_1bvp3")
+
+[connection signal="pressed" from="Image/Download" to="." method="_on_download_pressed"]
+[connection signal="pressed" from="Image/Upload" to="Image/FileDialog" method="_on_upload_pressed"]
+[connection signal="value_changed" from="Image/Offset" to="Image/FileDialog" method="_on_offset_value_changed"]
+[connection signal="file_selected" from="Image/FileDialog" to="Image/FileDialog" method="_on_file_selected"]
